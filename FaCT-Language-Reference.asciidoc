@@ -169,3 +169,35 @@ Valid array initializers are:
 In the above initializers, `length` and `index` must be `public` expressions.
 
 The `arrview` initializer does not create a new array; if an element of the view is modified, the corresponding element of the original array is also modified. Views can be used to create subarrays of larger arrays, or for creating a `const` view of a `mut` array.
+
+##### Assignment
+
+TODO
+
+##### Conditionals (`if` statements)
+
+TODO
+
+##### Loops (`for` loops)
+
+TODO
+
+##### Function calls
+
+TODO
+
+##### Returning from a function
+
+TODO
+
+### Function definitions
+
+TODO
+
+### C extern function declarations
+
+TODO
+
+### Struct definitions
+
+TODO
