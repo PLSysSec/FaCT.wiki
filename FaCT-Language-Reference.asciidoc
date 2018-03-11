@@ -34,7 +34,7 @@ Integer types and `bool` types cannot be cast to each other, implicitly or other
 FaCT supports arrays of any basic type with a fixed known size, e.g. `int32[4]` for an array of four `int32` values.
 If the length of the array is not known at compile time, empty brackets may be used, e.g. `uint8[]` for an array of unsigned bytes of unknown static length.
 
-Unlike pointers, arrays cannot be reassigned -- an array variable will always point to the same array.
+Unlike pointers (in, say C), arrays cannot be reassigned -- an array variable will always point to the same array.
 
 ##### Struct types
 
