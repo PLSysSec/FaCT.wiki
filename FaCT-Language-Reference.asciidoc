@@ -8,6 +8,11 @@ FaCT is a domain-specific language with a C-like syntax. Programs are written in
 
 A FaCT file consists of a sequence of `struct` definitions, C `extern` declarations, and function definitions. Since FaCT code compiles to an object file, and not an executable, no `main` function is necessary.
 
+[float]
+## Table of Contents
+
+toc::[]
+
 ## Language Specification
 
 ### Types
