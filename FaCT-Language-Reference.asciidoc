@@ -129,6 +129,8 @@ E.g. `returns_some_value(arg1, arg2, arg3)`.
 
 The resulting type and label are the type and label specified by the function's definition/declaration.
 
+TODO explain how to pass with `ref` for mutable fn args. Also array initializer expressions can be passed, which is useful for passing arrviews directly without having to create a temp variable first.
+
 ##### Declassify
 
 E.g. `declassify(some_secret_expr)`.
@@ -159,7 +161,11 @@ Valid array initializers are:
 
 - An array literal, e.g. `{ 2, 4, 3, 1 }`
 - A variable (must be the same array type and length)
-- `arrzeros(length)`
-- `arrcopy(array)`
-- `arrview(array, index, length)`
-- `noinit(length)`
+- `arrzeros(length)`, which results in a fully zeroed-out array
+- `arrcopy(array)`, which copies the specified array
+- `arrview(array, index, length)`, which creates a "view" into the specified array starting at `index`
+- `noinit(length)`, which does not initialize the array (use with caution and only for performance reasons!)
+
+In the above initializers, `length` and `index` must be `public` expressions.
+
+The `arrview` initializer does not create a new array; if an element of the view is modified, the corresponding element of the original array is also modified. Views can be used to create subarrays of larger arrays, or for creating a `const` view of a `mut` array.
