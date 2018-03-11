@@ -62,6 +62,8 @@ FaCT supports the following basic expressions:
 
 These are the boolean literals `true` and `false`, as well as integer literals. Literals are always considered `public` expressions.
 
+Hexadecimal and binary integer literals can be expressed using the prefixes `0x` and `0b` respectively, e.g. `0xfd3a` or `0b1001101`.
+
 ##### Variables
 
 The label of a variable expression is the declared label of the variable being referenced.
@@ -140,4 +142,24 @@ If the code is indeed secure, and can be proven statically, consider submitting 
 
 ### Statements
 
-##### Variable declaration
+##### Basic variable declaration
+
+E.g. `public uint8 x = 8;` or `secret mut int32 y = x - 6;`
+
+Must of the form `LABEL [mut] TYPE NAME = EXPR;`. If `mut` is not given, the variable is assumed to be `const`.
+An initializing expression is mandatory; uninitialized variables are not allowed.
+
+##### Array declaration
+
+E.g. `public uint8[16] buf = arrzeros(16);` or `secret mut uint32[] copied = arrcopy(other_array);`.
+
+Similar to a basic variable declaration, but with an array initializer instead of a normal expression.
+
+Valid array initializers are:
+
+- An array literal, e.g. `{ 2, 4, 3, 1 }`
+- A variable (must be the same array type and length)
+- `arrzeros(length)`
+- `arrcopy(array)`
+- `arrview(array, index, length)`
+- `noinit(length)`
