@@ -58,32 +58,32 @@ All variables in FaCT are either immutable (`const`), or mutable (`mut`). If not
 
 FaCT supports the following basic expressions:
 
-###### Literals
+##### Literals
 
 These are the boolean literals `true` and `false`, as well as integer literals. Literals are always considered `public` expressions.
 
-###### Variables
+##### Variables
 
 The label of a variable expression is the declared label of the variable being referenced.
 
-###### Array indexing
+##### Array indexing
 
 E.g. `array_var[7]` or `buf[i - 1]`. The indexing expression must have label `public`. The label of the resulting expression is the declared label of the array.
 
-###### Struct fields
+##### Struct fields
 
 E.g. `struct_var.c` or `state.ctx[8].num_buffers`. The label of the resulting expression is the declared label of the field in the struct's definition.
 
-###### Array length
+##### Array length
 
 E.g. `len array_var`. The `len` keyword followed by an array variable gives the length of the array. If the size is known at compile time, this is treated just like an integer literal. If the size isn't known until runtime, this is the runtime length of the array. This value is always considered to be `public`.
 
-###### Casting
+##### Casting
 
 E.g. `(uint8)var_of_type_uint16` or `(int32)(byte_buf[2] + 5)`. Any integer type may be explicitly cast to any other integer type. If the new type is smaller than the old type, the expression is truncated. If the new type is larger than the old type, the expression is either sign- or zero-extended, depending on whether the expression being casted is an int type or uint type, respectively. Truncation always happens, even if an expression is immediately cast back to its original size.
 The label of a casted expression is the label of the original expression.
 
-###### Unary operators
+##### Unary operators
 
 - Integer negation (e.g. `-x` or `-(len arr_var + 3)`)
 - Logical not (e.g. `!cond`)
@@ -91,7 +91,7 @@ The label of a casted expression is the label of the original expression.
 
 The type and label of a unary expression is the type and label of the original expression.
 
-###### Binary operators
+##### Binary operators
 
 - Arithmetic (`+`, `-`, `*`, `/`, `%`)
 - Comparison (`==`, `!=`, `<`, `<=`, `>`, `>=`)
@@ -111,7 +111,7 @@ The type of a bitwise-and (`&`) operation is the type of the smaller-typed opera
 
 The type of bit-shifting (`<<`, `>>`) and bit-rotating (`<<<`, `>>>`) operations are the type of the left operand.
 
-###### Ternary operator
+##### Ternary operator
 
 E.g. `cond ? expr_if_true : expr_if_false`. This is the same as the ternary operator from C.
 
@@ -121,13 +121,13 @@ If the first operand (the condition) is `secret`, then the expression will be tr
 
 The first operand must be a boolean, and the second and third operands must have compatible types. The type of the ternary expression is the type of the second/third operands (after implicit upcasting in the case of different, but compatible, types).
 
-###### Non-void function call
+##### Non-void function call
 
 E.g. `returns_some_value(arg1, arg2, arg3)`.
 
 The resulting type and label are the type and label specified by the function's definition/declaration.
 
-###### Declassify
+##### Declassify
 
 E.g. `declassify(some_secret_expr)`.
 
@@ -140,3 +140,4 @@ If the code is indeed secure, and can be proven statically, consider submitting 
 
 ### Statements
 
+##### Variable declaration
