@@ -4,7 +4,7 @@
 
 FaCT is a domain-specific language with a C-like syntax. Programs are written in one or more &#42;.fact files, and compiled into a single C object (&#42;.o) file.
 
-A FaCT file consists of a sequence of `struct` definitions, C `extern` declarations, and function definitions. Since FaCT code compiles to an object file, and not an executable, no `main` function is necessary.
+A FaCT file consists of a sequence of `struct` definitions, C `extern` declarations, and FaCT function definitions. Since FaCT code compiles to an object file, and not an executable, no `main` function is necessary.
 
 [float]
 ## Table of Contents
@@ -170,15 +170,29 @@ The `arrview` initializer does not create a new array; if an element of the view
 
 ##### Assignment
 
-TODO
+E.g. `x = 5;` or `buf[i] = x + 3;`
+
+Assignment works as with other C-like languages, provided the types are compatible.
+
+It is illegal to assign a `secret` expression into a `public` variable, and it is illegal to assign anything into a `public` variable when in a secret control flow context (see Conditionals below).
+
+The "operator-equals" form of binary operators (`x += expr`, etc.) is allowed, and is syntactic sugar for `x = x + expr` etc.
 
 ##### Conditionals (`if` statements)
 
-TODO
+E.g. `if (x > 5) { ... }`
+
+Just as in C, multiple conditionals can be chained using `else if` and `else` blocks.
+
+If the expression is `public`, the conditional works just like a C-style `if` block.
+
+If the expression is `secret`, the conditional block is evaluated under a _secret control flow context_: all statements with side effects (such as assignment) are transformed into semantically equivalent constant-time form. Any information that would indicate whether or not the branch was taken is prevented from being leaked.
 
 ##### Loops (`for` loops)
 
-TODO
+E.g. `for (uint32 i = 0; i < nblocks + 2; i += 1) { ... }`
+
+The first section of the `for` loop must be a variable declaration
 
 ##### Function calls
 
