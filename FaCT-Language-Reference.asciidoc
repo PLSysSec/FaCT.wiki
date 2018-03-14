@@ -121,9 +121,9 @@ If the first operand (the condition) is `secret`, then the expression will be tr
 
 The first operand must be a boolean, and the second and third operands must have compatible types. The type of the ternary expression is the type of the second/third operands (after implicit upcasting in the case of different, but compatible, types).
 
-##### Non-void function call
+##### Function call
 
-E.g. `returns_some_value(arg1, arg2, arg3)`.
+E.g. `some_fn(arg1, arg2, arg3)`.
 
 The resulting type and label are the type and label specified by the function's definition/declaration.
 
@@ -192,19 +192,33 @@ If the expression is `secret`, the conditional block is evaluated under a _secre
 
 E.g. `for (uint32 i = 0; i < nblocks + 2; i += 1) { ... }`
 
-The first section of the `for` loop must be a variable declaration
-
-##### Function calls
-
-TODO
+The first section of the `for` loop must be a numeric variable declaration. The label is implicitly `public`. The second section can be any `public` boolean expression. The final section must be an assignment into the loop variable of a `public` expression.
 
 ##### Returning from a function
 
-TODO
+E.g. `return x + 5;`
+
+The type and label of the returned expression must match the return type of the surrounding function.
+
+If a `return` statement is within a secret control flow context, the statement is transformed so that the value is stored in a variable and returned at the end of the function, so that the function's timing does not end immediately. _The rest of the function is evaluated in a secret control flow context._ Be aware!
 
 ### Function definitions
 
-TODO
+E.g. `export secret int32 foo(secret uint8[32] buffer, public mut int32 outval) { ... }`
+
+A FaCT function definition is similar to a C definition, but with additional annotations.
+
+The return value (if not `void`) must have a label. Each parameter must also have a label, and must be marked `mut` if it will be an output parameter.
+
+A function will not be exposed to the generated C API unless it is marked `export`.
+The C interface works as follows:
+
+  - FaCT arrays correspond to C pointers
+  - FaCT simple types marked `mut` correspond to C pointers
+  - FaCT simple types not marked `mut` correspond to C simple types from stdint.h
+  * Note: the FaCT `bool` type corresponds to the C `uint8_t` type
+
+TODO `inline` and other function attributes.
 
 ### C extern function declarations
 
