@@ -32,7 +32,7 @@ Integer types and `bool` types cannot be cast to each other, implicitly or other
 ##### Array types
 
 FaCT supports arrays of any basic type with a fixed known size, e.g. `int32[4]` for an array of four `int32` values.
-If the length of the array is not known at compile time, empty brackets may be used, e.g. `uint8[]` for an array of unsigned bytes of unknown static length.
+If the length of the array is not known at compile time, empty brackets may be used, e.g. `uint8[]` for an array of unsigned bytes with length determined at runtime.
 
 Unlike pointers (in, say C), arrays cannot be reassigned -- an array variable will always point to the same array.
 
@@ -121,13 +121,16 @@ If the first operand (the condition) is `secret`, then the expression will be tr
 
 The first operand must be a boolean, and the second and third operands must have compatible types. The type of the ternary expression is the type of the second/third operands (after implicit upcasting in the case of different, but compatible, types).
 
-##### Function call
+##### Function calls
 
 E.g. `some_fn(arg1, arg2, arg3)`.
 
 The resulting type and label are the type and label specified by the function's definition/declaration.
 
-TODO explain how to pass with `ref` for mutable fn args. Also array initializer expressions can be passed, which is useful for passing arrviews directly without having to create a temp variable first.
+If a function expects a `mut` variable or array, the corresponding argument must be passed with the `ref` keyword. E.g. `foobar(ref x)`. The argument must be mutable itself -- it is illegal to pass a `const` variable with `ref`.
+
+For convenience, array views (see Array Initializers below) can be passed directly as arguments.
+E.g. `takes_4byte_array(arrview(buf, 0, 4))` or `mutates_buffer(ref arrview(buf, 2, 26))`.
 
 ##### Declassify
 
@@ -162,7 +165,7 @@ Valid array initializers are:
 - `arrzeros(length)`, which results in a fully zeroed-out array
 - `arrcopy(array)`, which copies the specified array
 - `arrview(array, index, length)`, which creates a "view" into the specified array starting at `index`
-- `noinit(length)`, which does not initialize the array (use with caution and only for performance reasons!)
+- `noinit(length)`, which does not initialize the array (only use if you will be initializing the array later in the function!)
 
 In the above initializers, `length` and `index` must be `public` expressions.
 
@@ -214,15 +217,23 @@ A function will not be exposed to the generated C API unless it is marked `expor
 The C interface works as follows:
 
   - FaCT arrays correspond to C pointers
+    *  Arrays with unknown static length correspond to two parameters: a pointer and a length
   - FaCT simple types marked `mut` correspond to C pointers
   - FaCT simple types not marked `mut` correspond to C simple types from stdint.h
-  * Note: the FaCT `bool` type corresponds to the C `uint8_t` type
+    * Note: the FaCT `bool` type corresponds to the C `uint8_t` type
 
-TODO `inline` and other function attributes.
+If a function has the `inline` attribute, then the FaCT compiler will force inlining at every call site. This is most useful for small helper utilities, and is a replacement for macros in C. A function cannot be both `inline` and `export`.
 
-### C extern function declarations
+If a function has no attribute, it will not be exposed to the generated C API.
 
-TODO
+If a function has any `mut` parameters (and thus has side effects), it can only be called from a secret context (e.g. within a secret branch) if it is not exported.
+
+### Extern function declarations
+
+E.g. `extern secret int32 foo(secret uint8[32] buffer, public mut int32 outval);`
+
+An `extern` declaration allows FaCT functions to call the declared function as if it were defined with the stated signature.
+The function is assumed to be defined elsewhere (usually in a C file elsewhere in the project).
 
 ### Struct definitions
 
