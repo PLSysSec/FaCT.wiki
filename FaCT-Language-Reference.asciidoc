@@ -129,7 +129,7 @@ The resulting type and label are the type and label specified by the function's 
 
 If a function expects a `mut` variable or array, the corresponding argument must be passed with the `ref` keyword. E.g. `foobar(ref x)`. The argument must be mutable itself -- it is illegal to pass a `const` variable with `ref`.
 
-For convenience, array views (see Array Initializers below) can be passed directly as arguments.
+For convenience, array views (see "Array declaration" section below) can be passed directly as arguments.
 E.g. `takes_4byte_array(arrview(buf, 0, 4))` or `mutates_buffer(ref arrview(buf, 2, 26))`.
 
 ##### Declassify
