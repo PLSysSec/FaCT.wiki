@@ -80,7 +80,7 @@ E.g. `len array_var`. The `len` keyword followed by an array variable gives the 
 
 ##### Casting
 
-E.g. `(uint8)var_of_type_uint16` or `(int32)(byte_buf[2] + 5)`. Any integer type may be explicitly cast to any other integer type. If the new type is smaller than the old type, the expression is truncated. If the new type is larger than the old type, the expression is either sign- or zero-extended, depending on whether the expression being casted is an int type or uint type, respectively. Truncation always happens, even if an expression is immediately cast back to its original size.
+E.g. `(uint8)var_of_type_uint16` or `(int32)(byte_buf[2] + 5)`. Any integer type may be explicitly cast to any other integer type. If the new type is smaller than the old type, the expression is truncated. If the new type is larger than the old type, the expression is either sign- or zero-extended, depending on whether the expression being cast is an int type or uint type, respectively. Truncation always happens, even if an expression is immediately cast back to its original size.
 The label of a casted expression is the label of the original expression.
 
 ##### Unary operators
@@ -237,4 +237,19 @@ The function is assumed to be defined elsewhere (usually in a C file elsewhere i
 
 ### Struct definitions
 
-TODO
+E.g.
+[source, c]
+--
+struct sample_type {
+    secret int32 field1;
+    public uint8 field2;
+    public uint8[3] spacing;
+    secret uint8 array_field[32];
+}
+
+void foo(struct sample_type x, mut struct sample_type y) { ... }
+--
+
+Struct definitions are intended for FaCT to be able to effectively interface with external code that depends on specific structure layouts. A struct does not have a label of its own; each instance of a struct has fields with the labels specified in the struct's definition.
+
+Structs in FaCT are always considered packed. If you need unpacked structs, you must manually add additional fields to fill out the proper spacing.
