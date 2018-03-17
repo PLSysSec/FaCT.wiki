@@ -2,6 +2,9 @@
 :toc-title:
 :toclevels: 99
 
+This document is a detailed reference document for the FaCT language.
+If you're just looking for some example code patterns, head to the link:Useful-FaCT-Patterns[Useful FaCT Patterns] page.
+
 FaCT is a domain-specific language with a C-like syntax. Programs are written in one or more &#42;.fact files, and compiled into a single C object (&#42;.o) file.
 
 A FaCT file consists of a sequence of `struct` definitions, C `extern` declarations, and FaCT function definitions. Since FaCT code compiles to an object file, and not an executable, no `main` function is necessary.
